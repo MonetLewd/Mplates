@@ -4,6 +4,7 @@ local OUTLINES = { { "NONE", "None" }, { "OUTLINE", "Outline" }, { "THICKOUTLINE
 local ELITESTYLES = { { "GOLD", "Gold star" }, { "SILVER", "Silver star" }, { "STAR", "Star (marker)" }, { "SKULL", "Skull" }, { "DIAMOND", "Diamond" }, { "CIRCLE", "Circle" },
     { "TRIANGLE", "Triangle" }, { "SQUARE", "Square" }, { "MOON", "Moon" }, { "CROSS", "Cross" },
     { "NATIVE", "Native (dragon)" }, { "BOSSSKULL", "Boss skull" } }
+local DECIMALS = { { 1, "1 (0.1)" }, { 2, "2 (0.01)" }, { 3, "3 (0.001 ms)" } }
 local COLORMODES = { { "CUSTOM", "Custom color" }, { "REACTION", "By reaction" }, { "CLASS", "By class" }, { "BAR", "Bar color" } }
 
 local function Concat(...)
@@ -104,6 +105,8 @@ local function UnitTabs(key)
             { t = "header", label = "Cast time" },
         }, TextOpts(p .. "castbar.timer", {
             { t = "dd", path = p .. "castbar.timer.format", label = "Format", values = { { "REMAINING", "Remaining" }, { "BOTH", "Remaining / total" } } },
+            { t = "slider", path = p .. "castbar.timer.threshold", label = "Show decimals below (s, 0 = never)", min = 0, max = 60, step = 1 },
+            { t = "dd", path = p .. "castbar.timer.decimals", label = "Decimals", values = DECIMALS },
         }), {
             { t = "reset", sections = { "units." .. key .. ".castbar" }, label = "Restore Cast Bar" },
         }) },
@@ -131,7 +134,10 @@ local function UnitTabs(key)
             { t = "check", path = p .. "auras.colorByType", label = "Color border by debuff type" },
             { t = "check", path = p .. "auras.cooldown", label = "Show cooldown animation" },
             { t = "header", label = "Time left" },
-        }, TextOpts(p .. "auras.timer", nil, true), {
+        }, TextOpts(p .. "auras.timer", {
+            { t = "slider", path = p .. "auras.timer.threshold", label = "Show decimals below (s, 0 = never)", min = 0, max = 60, step = 1 },
+            { t = "dd", path = p .. "auras.timer.decimals", label = "Decimals", values = DECIMALS },
+        }, true), {
             { t = "header", label = "Stacks" },
         }, TextOpts(p .. "auras.stacks", nil, true), {
             { t = "reset", sections = { "units." .. key .. ".auras" }, label = "Restore Auras" },

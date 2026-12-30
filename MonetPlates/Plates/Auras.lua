@@ -183,6 +183,18 @@ function MP:LayoutAuras(d)
         c = CreateFrame("Frame", nil, d.f)
         c:SetFrameLevel((d.lvBase or d.f:GetFrameLevel()) + 5)
         c.icons = {}
+        c.acc = 0
+        c:SetScript("OnUpdate", function(self, el)
+            if not self.fast then return end
+            self.acc = self.acc + el
+            if self.acc < 0.03 then return end
+            self.acc = 0
+            local t = GetTime()
+            local cfg = self.cfg
+            for _, ic in ipairs(self.icons) do
+                if ic.exp and ic:IsShown() then ic.timer:SetText(MP.FormatTime(ic.exp - t, cfg.threshold, cfg.decimals)) end
+            end
+        end)
         d.aura = c
     end
     local al = ALIGN[a.align] or ALIGN.CENTER
@@ -204,11 +216,6 @@ local function cmp(x, y)
     return (x.name or "") < (y.name or "")
 end
 
-local function FormatTime(t)
-    if t >= 60 then return string.format("%dm", t / 60) end
-    if t >= 10 then return string.format("%d", t) end
-    return string.format("%.1f", t)
-end
 
 function MP:UpdateAuras(d)
     local a = self.db.units[d.ukey or "enemyNPC"].auras
@@ -242,6 +249,8 @@ function MP:UpdateAuras(d)
     if n == 0 then c:Hide() return end
     table.sort(list, cmp)
 
+    c.cfg = a.timer
+    c.fast = a.timer.enabled and (a.timer.decimals or 1) >= 2 and (a.timer.threshold or 0) > 0
     local m = min(n, a.max)
     c:SetWidth(m * a.size + (m - 1) * a.spacing)
     c:Show()
@@ -273,9 +282,11 @@ function MP:UpdateAuras(d)
             ic.sw:Hide(); ic.swH = nil
         end
         if a.timer.enabled and e.exp > 0 then
-            ic.timer:SetText(FormatTime(e.exp - now))
+            ic.exp = e.exp
+            ic.timer:SetText(MP.FormatTime(e.exp - now, a.timer.threshold, a.timer.decimals))
             ic.timer:SetTextColor(unpack(a.timer.color))
         else
+            ic.exp = nil
             ic.timer:SetText("")
         end
         if a.stacks.enabled and e.count > 1 then

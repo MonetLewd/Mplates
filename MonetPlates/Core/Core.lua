@@ -33,6 +33,17 @@ end
 
 MP.Merge = Merge
 
+-- Tempo: acima de 60s em minutos; abaixo do limite (threshold) mostra casas decimais (1 = décimos, 2 = centésimos, 3 = milissegundos)
+function MP.FormatTime(t, threshold, decimals)
+    if t < 0 then t = 0 end
+    if t >= 3600 then return string.format("%dh", t / 3600) end
+    if t >= 60 then return string.format("%dm", t / 60) end
+    if threshold and threshold > 0 and t < threshold then
+        return string.format("%." .. (decimals or 1) .. "f", t)
+    end
+    return string.format("%d", t)
+end
+
 ------------------------------------------------------------------------
 -- Defaults
 ------------------------------------------------------------------------
@@ -76,7 +87,7 @@ local function UnitDefaults(kind)
             colors = { cast = { 1.0, 0.78, 0.2, 1 }, shielded = { 0.6, 0.6, 0.6, 1 } },
             icon = { enabled = true, position = "LEFT", size = 20, gap = 3, x = 0, y = 0 },
             spell = Text(9, "LEFT", "LEFT", 3, 0),
-            timer = Text(9, "RIGHT", "RIGHT", -3, 0, { format = "REMAINING" }),
+            timer = Text(9, "RIGHT", "RIGHT", -3, 0, { format = "REMAINING", decimals = 1, threshold = 60 }),
         },
         name = Text(11, "BOTTOMLEFT", "TOPLEFT", 0, 3, { colorMode = nameMode, maxWidth = 100 }),
         level = Text(10, "BOTTOMRIGHT", "TOPRIGHT", 0, 3, { colorMode = "GAME" }),
@@ -91,7 +102,7 @@ local function UnitDefaults(kind)
             max = 8, size = 20, spacing = 2,
             align = "CENTER", x = 0, y = 16,
             borderSize = 1, colorByType = true, cooldown = true,
-            timer = Text(9, "CENTER", "CENTER", 0, 0),
+            timer = Text(9, "CENTER", "CENTER", 0, 0, { decimals = 1, threshold = 10 }),
             stacks = Text(9, "BOTTOMRIGHT", "BOTTOMRIGHT", 1, -1),
         },
     }

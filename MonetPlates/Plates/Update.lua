@@ -201,10 +201,11 @@ local function UpdateCast(d, u)
         if cfg.timer.enabled then
             local remaining = d.channel and (v - mn) or (mx - v)
             if remaining < 0 then remaining = 0 end
+            local tt, dd = cfg.timer.threshold, cfg.timer.decimals
             if cfg.timer.format == "BOTH" then
-                c.time:SetFormattedText("%.1f / %.1f", remaining, mx - mn)
+                c.time:SetText(MP.FormatTime(remaining, tt, dd) .. " / " .. MP.FormatTime(mx - mn, tt, dd))
             else
-                c.time:SetFormattedText("%.1f", remaining)
+                c.time:SetText(MP.FormatTime(remaining, tt, dd))
             end
             c.time:SetTextColor(unpack(cfg.timer.color))
         end

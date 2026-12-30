@@ -92,6 +92,8 @@ local PT = {
     ["Elite icon"] = "Ícone de elite", ["Boss icon"] = "Ícone de chefe", ["Gold star"] = "Estrela dourada", ["Silver star"] = "Estrela prata", ["Winged star"] = "Estrela alada", ["Star (marker)"] = "Estrela (marcador)", ["Skull"] = "Caveira",
     ["Diamond"] = "Diamante", ["Circle"] = "Círculo", ["Triangle"] = "Triângulo", ["Square"] = "Quadrado", ["Moon"] = "Lua",
     ["Cross"] = "Cruz", ["Native (dragon)"] = "Original (dragão)", ["Boss skull"] = "Caveira de chefe",
+    ["Show decimals below (s, 0 = never)"] = "Mostrar casas decimais abaixo de (s, 0 = nunca)", ["Decimals"] = "Casas decimais",
+    ["1 (0.1)"] = "1 (0,1)", ["2 (0.01)"] = "2 (0,01)", ["3 (0.001 ms)"] = "3 (0,001 ms)",
     ["Profiles"] = "Perfis", ["Active profile"] = "Perfil ativo", ["Copy settings from"] = "Copiar configurações de",
     ["Profile name"] = "Nome do perfil", ["New"] = "Novo", ["Rename"] = "Renomear", ["Delete"] = "Excluir", ["Import"] = "Importar",
     ["Export current profile"] = "Exportar perfil atual",
