@@ -1,6 +1,7 @@
 local ADDON = ...
 local MP = {}
 _G.MonetPlates = MP
+MP.path = "Interface\\AddOns\\" .. ADDON .. "\\"
 MP.plates = {}
 MP.classCache = {}
 MP.UNIT_KEYS = { "friendlyPlayer", "friendlyNPC", "enemyPlayer", "enemyNPC" }
@@ -81,7 +82,7 @@ local function UnitDefaults(kind)
         level = Text(10, "BOTTOMRIGHT", "TOPRIGHT", 0, 3, { colorMode = "GAME" }),
         hptext = Text(9, "CENTER", "CENTER", 0, 0, { format = "PERCENT", colorMode = "CUSTOM" }),
         raid = { enabled = true, size = 20, point = "BOTTOM", relPoint = "TOP", x = 0, y = 18 },
-        elite = { enabled = true, style = "STAR", bossStyle = "SKULL", size = 14, point = "LEFT", relPoint = "RIGHT", x = 3, y = 0 },
+        elite = { enabled = true, style = "GOLD", bossStyle = "SKULL", size = 14, point = "LEFT", relPoint = "RIGHT", x = 3, y = 0 },
         auras = {
             enabled = not friendly,
             showDebuffs = true, showBuffs = false,

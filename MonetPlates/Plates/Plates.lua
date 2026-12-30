@@ -61,13 +61,16 @@ end
 local RAIDTEX = [[Interface\TargetingFrame\UI-RaidTargetingIcons]]
 local function RC(c, r) return { RAIDTEX, c * 0.25, c * 0.25 + 0.25, r * 0.25, r * 0.25 + 0.25 } end
 local ELITE_STYLES = {
+    GOLD = { MP.path .. "Media\\Elite\\StarGold.tga", 0, 1, 0, 1 },
+    SILVER = { MP.path .. "Media\\Elite\\StarSilver.tga", 0, 1, 0, 1 },
+    WINGS = { MP.path .. "Media\\Elite\\StarWings.tga", 0, 1, 0, 1 },
     NATIVE = { [[Interface\Tooltips\EliteNameplateIcon]], 0, 1, 0, 1 },
     BOSSSKULL = { [[Interface\TargetingFrame\UI-TargetingFrame-Skull]], 0, 1, 0, 1 },
     STAR = RC(0, 0), CIRCLE = RC(1, 0), DIAMOND = RC(2, 0), TRIANGLE = RC(3, 0),
     MOON = RC(0, 1), SQUARE = RC(1, 1), CROSS = RC(2, 1), SKULL = RC(3, 1),
 }
 function MP.SetEliteStyle(tex, style)
-    local s = ELITE_STYLES[style] or ELITE_STYLES.STAR
+    local s = ELITE_STYLES[style] or ELITE_STYLES.GOLD
     tex:SetTexture(s[1]); tex:SetTexCoord(s[2], s[3], s[4], s[5])
 end
 

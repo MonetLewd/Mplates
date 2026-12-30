@@ -2,7 +2,7 @@
 ## Title: MonetPlates
 ## Notes: Nameplates modulares para WotLK 3.3.5a: stacking, auras, SharedMedia, configuração por tipo de nameplate e perfis.
 ## Author: Monet
-## Version: 1.5.4
+## Version: 1.5.5
 ## SavedVariables: MonetPlatesDB
 ## OptionalDeps: Ace3, ElvUI, SharedMedia, LibSharedMedia-3.0
 
