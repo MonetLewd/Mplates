@@ -160,7 +160,7 @@ local function UnitTabs(key)
             IconOpts(p .. "raid", "Raid marker"),
             Concat(IconOpts(p .. "elite", "Elite / boss"), {
                 { t = "dd", path = p .. "elite.style", label = "Elite icon", values = ELITESTYLES },
-                { t = "dd", path = p .. "elite.bossStyle", label = "Boss icon", values = ELITESTYLES },
+                { t = "check", path = p .. "elite.showBoss", label = "Show boss skull (level ??)" },
             }),
             { { t = "reset", sections = { "units." .. key .. ".raid", "units." .. key .. ".elite" }, label = "Restore Icons" } }) },
     }

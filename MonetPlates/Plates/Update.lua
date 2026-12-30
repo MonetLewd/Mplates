@@ -330,8 +330,8 @@ local function UpdatePlate(d, tname)
         d.raid:Hide()
     end
     if u.elite.enabled then
-        if d.isBoss then d.boss:Show(); d.elite:Hide()
-        elseif d.oelite:IsShown() then d.elite:Show(); d.boss:Hide()
+        if d.isBoss and u.elite.showBoss then d.boss:Show(); d.elite:Hide()
+        elseif d.isBoss or d.oelite:IsShown() then d.elite:Show(); d.boss:Hide()
         else d.elite:Hide(); d.boss:Hide() end
     else
         d.elite:Hide(); d.boss:Hide()

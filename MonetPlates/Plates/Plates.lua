@@ -353,7 +353,7 @@ function MP:LayoutPlate(d)
     PlaceIcon(d.raid, u.raid, f)
     PlaceIcon(d.elite, u.elite, f)
     PlaceIcon(d.boss, u.elite, f)
-    MP.SetEliteStyle(d.elite, u.elite.style); MP.SetEliteStyle(d.boss, u.elite.bossStyle)
+    MP.SetEliteStyle(d.elite, u.elite.style); MP.SetEliteStyle(d.boss, "BOSSSKULL")
     if only then d.level:Hide(); d.hp:Hide(); d.elite:Hide(); d.boss:Hide() end
 
     -- setas do alvo

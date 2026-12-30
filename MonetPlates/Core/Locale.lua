@@ -89,7 +89,7 @@ local PT = {
     ["Profile name (optional, otherwise uses the name in the string)"] = "Nome do perfil (opcional; senão usa o nome da string)",
     ["Select all (Ctrl+A) and copy (Ctrl+C):"] = "Selecione tudo (Ctrl+A) e copie (Ctrl+C):",
     ["Paste the string here (Ctrl+V):"] = "Cole a string aqui (Ctrl+V):", ["Error: "] = "Erro: ",
-    ["Elite icon"] = "Ícone de elite", ["Boss icon"] = "Ícone de chefe", ["Gold star"] = "Estrela dourada", ["Silver star"] = "Estrela prata", ["Winged star"] = "Estrela alada", ["Star (marker)"] = "Estrela (marcador)", ["Skull"] = "Caveira",
+    ["Elite icon"] = "Ícone de elite", ["Show boss skull (level ??)"] = "Mostrar caveira de chefe (nível ??)", ["Gold star"] = "Estrela dourada", ["Silver star"] = "Estrela prata", ["Winged star"] = "Estrela alada", ["Star (marker)"] = "Estrela (marcador)", ["Skull"] = "Caveira",
     ["Diamond"] = "Diamante", ["Circle"] = "Círculo", ["Triangle"] = "Triângulo", ["Square"] = "Quadrado", ["Moon"] = "Lua",
     ["Cross"] = "Cruz", ["Native (dragon)"] = "Original (dragão)", ["Boss skull"] = "Caveira de chefe",
     ["Show decimals below (s, 0 = never)"] = "Mostrar casas decimais abaixo de (s, 0 = nunca)", ["Decimals"] = "Casas decimais",
