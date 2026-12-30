@@ -17,20 +17,46 @@ local curCat, curTab = 1, 1
 ------------------------------------------------------------------------
 local WIDE = { header = true, label = true, blacklist = true, profiles = true }
 
+-- Ordem fixa dentro de cada seção: checkboxes, seletores, cores, sliders
+-- (X/Y sempre juntos, numa linha própria) e botões por último.
+local RANK = { check = 1, dd = 2, media = 2, preset = 2, color = 3, slider = 4 }
+local function Rank(o)
+    if o.t == "slider" and o.path and (o.path:find("%.x$") or o.path:find("%.y$")) then return 5 end
+    return RANK[o.t] or 6
+end
+
+local function Arrange(opts)
+    local out, run = {}, {}
+    local function endRun()
+        for i, o in ipairs(run) do run[i] = { o = o, k = Rank(o) * 1000 + i } end
+        table.sort(run, function(a, b) return a.k < b.k end)
+        for _, r in ipairs(run) do out[#out + 1] = r.o end
+        run = {}
+    end
+    for _, o in ipairs(opts) do
+        if WIDE[o.t] or o.wide then endRun(); out[#out + 1] = o else run[#run + 1] = o end
+    end
+    endRun()
+    return out
+end
+
 local function BuildPage(tab)
     local f = CreateFrame("Frame", nil, sc)
     f:SetWidth(FULLW + PAD * 2); f:SetHeight(100)
     f.widgets = {}
-    local y, col, rowH = -6, 0, 0
+    local y, col, rowH, lastRank = -6, 0, 0, 0
     local function add(w) if w and w.Refresh then f.widgets[#f.widgets + 1] = w end end
     local function flush() if col > 0 then y = y - rowH; col = 0; rowH = 0 end end
-    for _, o in ipairs(tab.opts) do
+    for _, o in ipairs(Arrange(tab.opts)) do
         local B = BUILD[o.t]
         if WIDE[o.t] or o.wide then
-            flush()
+            flush(); lastRank = 0
             local h, w = B(f, PAD, y, FULLW, o)
             y = y - h; add(w)
         else
+            local r = Rank(o)
+            if r ~= lastRank then flush() end -- cada tipo começa numa linha nova
+            lastRank = r
             local h, w = B(f, PAD + col * (COLW + GAP), y, COLW, o)
             add(w)
             rowH = max(rowH, h); col = col + 1
@@ -144,7 +170,7 @@ local function BuildWindow()
     local a = THEME.accent
     local hex = string.format("%02x%02x%02x", floor(a[1] * 255), floor(a[2] * 255), floor(a[3] * 255))
     local title = FS(side, 20); title:SetPoint("TOPLEFT", 18, -18); title:SetText("Monet|cff" .. hex .. "Plates|r")
-    local ver = FS(side, 10, THEME.muted); ver:SetPoint("TOPLEFT", 18, -44); ver:SetText("v1.6.0  -  /mplates")
+    local ver = FS(side, 10, THEME.muted); ver:SetPoint("TOPLEFT", 18, -44); ver:SetText("v1.6.1  -  /mplates")
     for i, cat in ipairs(cats) do
         local b = CreateFrame("Button", nil, side)
         b:SetWidth(170); b:SetHeight(34); b:SetPoint("TOPLEFT", 10, -76 - (i - 1) * 38)
