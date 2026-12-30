@@ -1,6 +1,9 @@
 local MP = _G.MonetPlates
 
 local OUTLINES = { { "NONE", "None" }, { "OUTLINE", "Outline" }, { "THICKOUTLINE", "Thick outline" }, { "MONOCHROME", "Monochrome" } }
+local ELITESTYLES = { { "STAR", "Star" }, { "SKULL", "Skull" }, { "DIAMOND", "Diamond" }, { "CIRCLE", "Circle" },
+    { "TRIANGLE", "Triangle" }, { "SQUARE", "Square" }, { "MOON", "Moon" }, { "CROSS", "Cross" },
+    { "NATIVE", "Native (dragon)" }, { "BOSSSKULL", "Boss skull" } }
 local COLORMODES = { { "CUSTOM", "Custom color" }, { "REACTION", "By reaction" }, { "CLASS", "By class" }, { "BAR", "Bar color" } }
 
 local function Concat(...)
@@ -149,7 +152,10 @@ local function UnitTabs(key)
             { { t = "reset", sections = { "units." .. key .. ".hptext" }, label = "Restore Health Text" } }) },
         { name = "Icons", opts = Concat(
             IconOpts(p .. "raid", "Raid marker"),
-            IconOpts(p .. "elite", "Elite / boss"),
+            Concat(IconOpts(p .. "elite", "Elite / boss"), {
+                { t = "dd", path = p .. "elite.style", label = "Elite icon", values = ELITESTYLES },
+                { t = "dd", path = p .. "elite.bossStyle", label = "Boss icon", values = ELITESTYLES },
+            }),
             { { t = "reset", sections = { "units." .. key .. ".raid", "units." .. key .. ".elite" }, label = "Restore Icons" } }) },
     }
     return tabs

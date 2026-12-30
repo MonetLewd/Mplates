@@ -114,7 +114,7 @@ local function Refresh()
     local f = u.hptext.format
     m.hp:SetText(f == "CURRENT" and "65k" or f == "CURMAX" and "65k / 100k" or f == "CURPCT" and "65k - 65%" or "65%")
     m.hp:SetTextColor(unpack(PC(u.hptext)))
-    PlaceIcon(m.raid, u.raid, m); PlaceIcon(m.elite, u.elite, m)
+    PlaceIcon(m.raid, u.raid, m); PlaceIcon(m.elite, u.elite, m); MP.SetEliteStyle(m.elite, u.elite.style)
     if only then
         m.level:Hide(); m.hp:Hide(); m.raid:Hide(); m.elite:Hide()
     else
