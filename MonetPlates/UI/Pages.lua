@@ -1,7 +1,7 @@
 local MP = _G.MonetPlates
 
 local OUTLINES = { { "NONE", "None" }, { "OUTLINE", "Outline" }, { "THICKOUTLINE", "Thick outline" }, { "MONOCHROME", "Monochrome" } }
-local ELITESTYLES = { { "GOLD", "Gold star" }, { "SILVER", "Silver star" }, { "WINGS", "Winged star" }, { "STAR", "Star (marker)" }, { "SKULL", "Skull" }, { "DIAMOND", "Diamond" }, { "CIRCLE", "Circle" },
+local ELITESTYLES = { { "GOLD", "Gold star" }, { "SILVER", "Silver star" }, { "STAR", "Star (marker)" }, { "SKULL", "Skull" }, { "DIAMOND", "Diamond" }, { "CIRCLE", "Circle" },
     { "TRIANGLE", "Triangle" }, { "SQUARE", "Square" }, { "MOON", "Moon" }, { "CROSS", "Cross" },
     { "NATIVE", "Native (dragon)" }, { "BOSSSKULL", "Boss skull" } }
 local COLORMODES = { { "CUSTOM", "Custom color" }, { "REACTION", "By reaction" }, { "CLASS", "By class" }, { "BAR", "Bar color" } }

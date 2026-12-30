@@ -35,7 +35,7 @@ local function Build()
     m.hp = m.top:CreateFontString(nil, "OVERLAY"); m.hp:SetFont(STANDARD_TEXT_FONT, 9)
     m.raid = m.top:CreateTexture(nil, "OVERLAY")
     m.raid:SetTexture([[Interface\TargetingFrame\UI-RaidTargetingIcons]]); m.raid:SetTexCoord(0, 0.25, 0, 0.25)
-    m.elite = m.top:CreateTexture(nil, "OVERLAY"); m.elite:SetTexture([[Interface\Tooltips\EliteNameplateIcon]])
+    m.elite = MP.NewIcon(m.top)
 
     local c = CreateFrame("Frame", nil, m)
     c:SetFrameLevel(m:GetFrameLevel() + 1); m.c = c

@@ -57,21 +57,113 @@ end
 ------------------------------------------------------------------------
 -- Criação da UI de cada plate
 ------------------------------------------------------------------------
--- Estilos do ícone de elite/chefe (ícones do jogo)
+-- Ícones de elite/chefe: estrela desenhada por código (sem arquivos de imagem) ou ícones do jogo
 local RAIDTEX = [[Interface\TargetingFrame\UI-RaidTargetingIcons]]
 local function RC(c, r) return { RAIDTEX, c * 0.25, c * 0.25 + 0.25, r * 0.25, r * 0.25 + 0.25 } end
 local ELITE_STYLES = {
-    GOLD = { MP.path .. "Media\\Elite\\StarGold.tga", 0, 1, 0, 1 },
-    SILVER = { MP.path .. "Media\\Elite\\StarSilver.tga", 0, 1, 0, 1 },
-    WINGS = { MP.path .. "Media\\Elite\\StarWings.tga", 0, 1, 0, 1 },
     NATIVE = { [[Interface\Tooltips\EliteNameplateIcon]], 0, 1, 0, 1 },
     BOSSSKULL = { [[Interface\TargetingFrame\UI-TargetingFrame-Skull]], 0, 1, 0, 1 },
     STAR = RC(0, 0), CIRCLE = RC(1, 0), DIAMOND = RC(2, 0), TRIANGLE = RC(3, 0),
     MOON = RC(0, 1), SQUARE = RC(1, 1), CROSS = RC(2, 1), SKULL = RC(3, 1),
 }
-function MP.SetEliteStyle(tex, style)
-    local s = ELITE_STYLES[style] or ELITE_STYLES.GOLD
-    tex:SetTexture(s[1]); tex:SetTexCoord(s[2], s[3], s[4], s[5])
+local CODE_STARS = {
+    GOLD = { { 1, 0.93, 0.47 }, { 0.87, 0.59, 0.08 } },
+    SILVER = { { 0.96, 0.96, 0.98 }, { 0.59, 0.61, 0.67 } },
+}
+
+-- Geometria da estrela: cortes horizontais do polígono (calculado uma vez)
+local ROWS, OUTSCALE = 14, 1.3
+local segs
+local function StarPoly(scale)
+    local pts = {}
+    for i = 0, 9 do
+        local ang = math.rad(-90 + i * 36)
+        local r = (i % 2 == 0 and 1 or 0.382) * scale
+        pts[#pts + 1] = { r * math.cos(ang), r * math.sin(ang) }
+    end
+    return pts
+end
+local function Slice(poly, y)
+    local xs = {}
+    local n = #poly
+    for i = 1, n do
+        local a, b = poly[i], poly[i % n + 1]
+        if (a[2] <= y and b[2] > y) or (b[2] <= y and a[2] > y) then
+            xs[#xs + 1] = a[1] + (y - a[2]) / (b[2] - a[2]) * (b[1] - a[1])
+        end
+    end
+    table.sort(xs)
+    return xs
+end
+local function BuildSegs()
+    segs = {}
+    local out, fill = StarPoly(OUTSCALE), StarPoly(1)
+    local x0, x1, y0, y1 = -0.951 * OUTSCALE, 0.951 * OUTSCALE, -OUTSCALE, 0.809 * OUTSCALE
+    local w, h = x1 - x0, y1 - y0
+    for r = 1, ROWS do
+        local v0, v1 = (r - 1) / ROWS, r / ROWS
+        local y = y0 + (v0 + v1) / 2 * h
+        for layer = 1, 2 do
+            local xs = Slice(layer == 1 and out or fill, y)
+            for k = 1, #xs - 1, 2 do
+                segs[#segs + 1] = { layer = layer, v0 = v0, v1 = v1, u0 = (xs[k] - x0) / w, u1 = (xs[k + 1] - x0) / w, t = (r - 0.5) / ROWS }
+            end
+        end
+    end
+end
+
+local function LayoutStar(f)
+    local w, h = f:GetWidth(), f:GetHeight()
+    if not f.shapes then return end
+    for i, s in ipairs(f.segs) do
+        local tx = f.shapes[i]
+        tx:ClearAllPoints()
+        tx:SetPoint("TOPLEFT", f, "TOPLEFT", s.u0 * w, -s.v0 * h)
+        tx:SetWidth(max(0.5, (s.u1 - s.u0) * w)); tx:SetHeight((s.v1 - s.v0) * h + 0.4)
+    end
+end
+
+-- Cria um "ícone" (frame com textura e, quando necessário, a estrela desenhada)
+function MP.NewIcon(parent)
+    local f = CreateFrame("Frame", nil, parent)
+    f:SetWidth(14); f:SetHeight(14)
+    f.tex = f:CreateTexture(nil, "OVERLAY"); f.tex:SetAllPoints()
+    f:SetScript("OnSizeChanged", LayoutStar)
+    f:Hide()
+    return f
+end
+
+function MP.SetEliteStyle(f, style)
+    if not CODE_STARS[style] and not ELITE_STYLES[style] then style = "GOLD" end
+    if f.style == style then return end
+    f.style = style
+    local code = CODE_STARS[style]
+    if code then
+        if not segs then BuildSegs() end
+        f.tex:Hide()
+        if not f.shapes then
+            f.shapes, f.segs = {}, segs
+            for i, s in ipairs(segs) do
+                local tx = f:CreateTexture(nil, s.layer == 1 and "BORDER" or "ARTWORK")
+                tx:SetTexture(MP.BLANK)
+                f.shapes[i] = tx
+            end
+            LayoutStar(f)
+        end
+        for i, s in ipairs(segs) do
+            local tx = f.shapes[i]
+            if s.layer == 1 then tx:SetVertexColor(0.06, 0.04, 0.02, 1)
+            else
+                local c1, c2 = code[1], code[2]
+                tx:SetVertexColor(c1[1] + (c2[1] - c1[1]) * s.t, c1[2] + (c2[2] - c1[2]) * s.t, c1[3] + (c2[3] - c1[3]) * s.t, 1)
+            end
+            tx:Show()
+        end
+    else
+        if f.shapes then for _, tx in ipairs(f.shapes) do tx:Hide() end end
+        local s = ELITE_STYLES[style] or ELITE_STYLES.STAR
+        f.tex:SetTexture(s[1]); f.tex:SetTexCoord(s[2], s[3], s[4], s[5]); f.tex:Show()
+    end
 end
 
 local plateCount = 0
@@ -142,10 +234,8 @@ local function CreateUI(plate)
 
     d.raid = d.top:CreateTexture(nil, "OVERLAY")
     d.raid:SetTexture([[Interface\TargetingFrame\UI-RaidTargetingIcons]]); d.raid:Hide()
-    d.elite = d.top:CreateTexture(nil, "OVERLAY")
-    d.elite:SetTexture([[Interface\Tooltips\EliteNameplateIcon]]); d.elite:Hide()
-    d.boss = d.top:CreateTexture(nil, "OVERLAY")
-    d.boss:SetTexture([[Interface\TargetingFrame\UI-TargetingFrame-Skull]]); d.boss:Hide()
+    d.elite = MP.NewIcon(d.top)
+    d.boss = MP.NewIcon(d.top)
 
     -- cast bar
     local c = CreateFrame("Frame", nil, f)
