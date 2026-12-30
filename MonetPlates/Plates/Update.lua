@@ -114,18 +114,18 @@ local function BarColor(d, u)
             return d.tmp
         end
     end
-    return u.health.colors[REACT_KEY[d.rc]]
+    return MP.db.colors[REACT_KEY[d.rc]]
 end
 
 local function TextColor(d, u, cfg, bar)
     local mode = cfg.colorMode
     if mode == "REACTION" then
-        return u.health.colors[REACT_KEY[d.rc]]
+        return MP.db.colors[REACT_KEY[d.rc]]
     elseif mode == "CLASS" then
         local cls = d.nm and MP.classCache[d.nm]
         local cc = cls and RAID_CLASS_COLORS[cls]
         if cc then return { cc.r, cc.g, cc.b, 1 } end
-        return u.health.colors[REACT_KEY[d.rc]]
+        return MP.db.colors[REACT_KEY[d.rc]]
     elseif mode == "BAR" then
         return bar
     end

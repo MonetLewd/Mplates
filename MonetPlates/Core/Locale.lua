@@ -94,6 +94,8 @@ local PT = {
     ["Cross"] = "Cruz", ["Native (dragon)"] = "Original (dragão)", ["Boss skull"] = "Caveira de chefe",
     ["Show decimals below (s, 0 = never)"] = "Mostrar casas decimais abaixo de (s, 0 = nunca)", ["Decimals"] = "Casas decimais",
     ["1 (0.1)"] = "1 (0,1)", ["2 (0.01)"] = "2 (0,01)", ["3 (0.001 ms)"] = "3 (0,001 ms)",
+    ["Colors"] = "Cores", ["Health bar colors by reaction, shared by all nameplate types."] = "Cores da barra de vida por reação, iguais para todos os tipos de nameplate.",
+    ["Restore Colors"] = "Restaurar Cores",
     ["Profiles"] = "Perfis", ["Active profile"] = "Perfil ativo", ["Copy settings from"] = "Copiar configurações de",
     ["Profile name"] = "Nome do perfil", ["New"] = "Novo", ["Rename"] = "Renomear", ["Delete"] = "Excluir", ["Import"] = "Importar",
     ["Export current profile"] = "Exportar perfil atual",

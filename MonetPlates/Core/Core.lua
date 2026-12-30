@@ -70,13 +70,6 @@ local function UnitDefaults(kind)
             texture = "MonetPlates Flat",
             bgTexture = "MonetPlates Flat", bgColor = { 0, 0, 0, 0.6 },
             border = "MonetPlates Pixel", borderSize = 1, borderColor = { 0, 0, 0, 1 },
-            colors = {
-                hostile  = { 0.89, 0.21, 0.21, 1 },
-                neutral  = { 0.95, 0.80, 0.20, 1 },
-                friendly = { 0.30, 0.80, 0.35, 1 },
-                player   = { 0.30, 0.50, 1.00, 1 },
-                tapped   = { 0.50, 0.50, 0.50, 1 },
-            },
         },
         castbar = {
             enabled = not friendly,
@@ -129,6 +122,13 @@ MP.defaults = {
         friendlyNPC = UnitDefaults("friendlyNPC"),
         enemyPlayer = UnitDefaults("enemyPlayer"),
         enemyNPC = UnitDefaults("enemyNPC"),
+    },
+    colors = {
+        hostile  = { 0.89, 0.21, 0.21, 1 },
+        neutral  = { 0.95, 0.80, 0.20, 1 },
+        friendly = { 0.30, 0.80, 0.35, 1 },
+        player   = { 0.30, 0.50, 1.00, 1 },
+        tapped   = { 0.50, 0.50, 0.50, 1 },
     },
     threat = {
         mode = "AUTO", onlyInCombat = true,

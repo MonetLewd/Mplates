@@ -82,11 +82,11 @@ local function Refresh()
     local _, class = UnitClass("player")
     local cc = class and RAID_CLASS_COLORS[class]
     local bar
-    if key == "friendlyNPC" then bar = h.colors.friendly
-    elseif key == "friendlyPlayer" then bar = h.colors.player
+    if key == "friendlyNPC" then bar = db.colors.friendly
+    elseif key == "friendlyPlayer" then bar = db.colors.player
     elseif key == "enemyPlayer" and db.general.classColors and cc then bar = { cc.r, cc.g, cc.b, 1 }
-    else bar = h.colors.hostile end
-    local reaction = (key == "friendlyNPC" and h.colors.friendly) or (key == "friendlyPlayer" and h.colors.player) or h.colors.hostile
+    else bar = db.colors.hostile end
+    local reaction = (key == "friendlyNPC" and db.colors.friendly) or (key == "friendlyPlayer" and db.colors.player) or db.colors.hostile
     local function PC(cfg)
         local mode = cfg.colorMode
         if mode == "GAME" then return { 1, 0.82, 0, 1 } end

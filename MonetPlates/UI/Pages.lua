@@ -58,7 +58,7 @@ local function UnitTabs(key)
             { t = "slider", path = p .. "scale", label = "Scale (this type)", min = 0.5, max = 2, step = 0.05 },
             { t = "reset", sections = { "units." .. key }, label = "Restore this type" },
         } },
-        { name = "Health", opts = {
+        { name = "Health", opts = Concat({
             { t = "header", label = "Health bar" },
             { t = "slider", path = p .. "health.width", label = "Width", min = 40, max = 300, step = 1 },
             { t = "slider", path = p .. "health.height", label = "Height", min = 4, max = 50, step = 1 },
@@ -68,14 +68,14 @@ local function UnitTabs(key)
             { t = "media", mt = "border", path = p .. "health.border", label = "Border" },
             { t = "slider", path = p .. "health.borderSize", label = "Border thickness", min = 0, max = 8, step = 1 },
             { t = "color", path = p .. "health.borderColor", label = "Border color", alpha = true },
-            { t = "header", label = "Colors by reaction" },
-            { t = "color", path = p .. "health.colors.hostile", label = "Hostile", alpha = true },
-            { t = "color", path = p .. "health.colors.neutral", label = "Neutral", alpha = true },
-            { t = "color", path = p .. "health.colors.friendly", label = "Friendly NPC", alpha = true },
-            { t = "color", path = p .. "health.colors.player", label = "Friendly player", alpha = true },
-            { t = "color", path = p .. "health.colors.tapped", label = "Tapped", alpha = true },
-            { t = "reset", sections = { "units." .. key .. ".health" }, label = "Restore Health" },
-        } },
+            { t = "header", label = "Health text" },
+        }, TextOpts(p .. "hptext", {
+            { t = "dd", path = p .. "hptext.format", label = "Format", values = {
+                { "PERCENT", "Percentage" }, { "CURRENT", "Current" }, { "CURMAX", "Current / max" }, { "CURPCT", "Current - %" } } },
+            { t = "dd", path = p .. "hptext.colorMode", label = "Color mode", values = COLORMODES },
+        }), {
+            { t = "reset", sections = { "units." .. key .. ".health", "units." .. key .. ".hptext" }, label = "Restore Health" },
+        }) },
         { name = "Cast Bar", opts = Concat({
             { t = "header", label = "Cast bar" },
             { t = "check", path = p .. "castbar.enabled", label = "Enable" },
@@ -149,13 +149,6 @@ local function UnitTabs(key)
             TextOpts(p .. "level", { { t = "dd", path = p .. "level.colorMode", label = "Color mode",
                 values = { { "GAME", "Difficulty (game)" }, { "CUSTOM", "Custom color" }, { "REACTION", "By reaction" }, { "BAR", "Bar color" } } } }),
             { { t = "reset", sections = { "units." .. key .. ".level" }, label = "Restore Level" } }) },
-        { name = "Health Text", opts = Concat({ { t = "header", label = "Health text" } },
-            TextOpts(p .. "hptext", {
-                { t = "dd", path = p .. "hptext.format", label = "Format", values = {
-                    { "PERCENT", "Percentage" }, { "CURRENT", "Current" }, { "CURMAX", "Current / max" }, { "CURPCT", "Current - %" } } },
-                { t = "dd", path = p .. "hptext.colorMode", label = "Color mode", values = COLORMODES },
-            }),
-            { { t = "reset", sections = { "units." .. key .. ".hptext" }, label = "Restore Health Text" } }) },
         { name = "Icons", opts = Concat(
             IconOpts(p .. "raid", "Raid marker"),
             Concat(IconOpts(p .. "elite", "Elite / boss"), {
@@ -195,6 +188,16 @@ local GENERAL = {
     { name = "Profiles", opts = {
         { t = "header", label = "Profiles" },
         { t = "profiles" },
+    } },
+    { name = "Colors", opts = {
+        { t = "header", label = "Colors by reaction" },
+        { t = "label", label = "Health bar colors by reaction, shared by all nameplate types." },
+        { t = "color", path = "colors.hostile", label = "Hostile", alpha = true },
+        { t = "color", path = "colors.neutral", label = "Neutral", alpha = true },
+        { t = "color", path = "colors.friendly", label = "Friendly NPC", alpha = true },
+        { t = "color", path = "colors.player", label = "Friendly player", alpha = true },
+        { t = "color", path = "colors.tapped", label = "Tapped", alpha = true },
+        { t = "reset", sections = { "colors" }, label = "Restore Colors" },
     } },
     { name = "Threat", opts = {
         { t = "header", label = "Threat coloring" },

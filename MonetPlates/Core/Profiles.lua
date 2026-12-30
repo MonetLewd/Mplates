@@ -1,6 +1,6 @@
 local MP = _G.MonetPlates
 
-local SETTINGS = { "general", "units", "highlight", "threat", "stacking" }
+local SETTINGS = { "general", "units", "highlight", "threat", "stacking", "colors" }
 local PREFIX = "MPv1:"
 
 local function Root() return MonetPlatesDB end
@@ -19,6 +19,10 @@ function MP:SetProfile(name, silent)
     local root = Root()
     local p = root.profiles[name]
     if not p then return false end
+    -- migração: cores por reação eram por tipo, agora são globais
+    if not p.colors and p.units and p.units.enemyNPC and p.units.enemyNPC.health and p.units.enemyNPC.health.colors then
+        p.colors = self.Copy(p.units.enemyNPC.health.colors)
+    end
     self.Merge(p, self.defaults)
     self.db = p
     self.profileName = name
