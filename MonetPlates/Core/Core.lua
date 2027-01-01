@@ -145,7 +145,7 @@ MP.defaults = {
         mouseover = { enabled = true, color = { 1, 1, 1, 0.15 } },
     },
     stacking = {
-        enabled = true, stackFriendly = false,
+        enabled = true, stackFriendly = false, stackAuras = false,
         spacing = 2, overlapX = 0.9, speed = 12, maxOffset = 200,
     },
 }

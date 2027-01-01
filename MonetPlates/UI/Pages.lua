@@ -215,6 +215,7 @@ local GENERAL = {
         { t = "header", label = "Nameplate stacking" },
         { t = "check", path = "stacking.enabled", label = "Enable stacking" },
         { t = "check", path = "stacking.stackFriendly", label = "Stack friendly nameplates too" },
+        { t = "check", path = "stacking.stackAuras", label = "Stack auras too (auras push other plates)" },
         { t = "slider", path = "stacking.spacing", label = "Vertical spacing", min = 0, max = 30, step = 1 },
         { t = "slider", path = "stacking.overlapX", label = "Horizontal overlap (factor)", min = 0.3, max = 1.5, step = 0.05 },
         { t = "slider", path = "stacking.speed", label = "Smoothing speed", min = 1, max = 40, step = 1 },

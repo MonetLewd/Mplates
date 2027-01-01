@@ -80,7 +80,7 @@ local function Stack(elapsed)
                     d.ncy = oy + d.cOffY                 -- centro natural (sem clamp)
                     d.bx = (ox + d.cOffX) * pes
                     d.by = d.ncy * pes + gy * es
-                    local aura = d.aura and d.aura:IsShown()
+                    local aura = s.stackAuras and d.aura and d.aura:IsShown()
                     d.sTop = d.hh + (aura and max(d.nameTop, d.auraTop) or d.nameTop)
                     d.sBot = d.hh
                     d.bw = (d.boxW or 140) * es * s.overlapX

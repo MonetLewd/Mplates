@@ -114,7 +114,7 @@ local PT = {
     ["General font"] = "Fonte geral", ["Apply general font to all texts"] = "Aplicar a fonte geral a todos os textos",
     -- stacking
     ["Enable stacking"] = "Ativar stacking", ["Stack friendly nameplates too"] = "Empilhar também as nameplates aliadas",
-    ["Vertical spacing"] = "Espaço vertical", ["Horizontal overlap (factor)"] = "Sobreposição horizontal (fator)",
+    ["Stack auras too (auras push other plates)"] = "Auras também empilham (auras empurram outras nameplates)", ["Vertical spacing"] = "Espaço vertical", ["Horizontal overlap (factor)"] = "Sobreposição horizontal (fator)",
     ["Smoothing speed"] = "Velocidade de suavização", ["Max offset"] = "Deslocamento máximo", ["Restore Stacking"] = "Restaurar Stacking",
     -- alvo
     ["Target scale"] = "Escala do alvo", ["Target opacity"] = "Opacidade do alvo",
