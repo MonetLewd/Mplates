@@ -233,6 +233,7 @@ function MP:Start()
     MP:ApplyWorld()
 
     local driver = CreateFrame("Frame")
+    local upAcc = 0
     driver:SetScript("OnUpdate", function(_, elapsed)
         local n = WorldFrame:GetNumChildren()
         if n ~= numChildren then
@@ -241,8 +242,15 @@ function MP:Start()
         end
         if not MP.db.general.enabled then return end
         local tname = UnitExists("target") and UnitName("target") or nil
+        -- conteúdo das plates: ~30x/s (plates novas atualizam na hora); posição/stacking: todo frame
+        upAcc = upAcc + elapsed
+        local tick = upAcc >= 0.033
+        if tick then upAcc = 0 end
         for plate, d in pairs(plates) do
-            if plate:IsShown() then MP.UpdatePlate(d, tname) end
+            if plate:IsShown() and (tick or d.force) then
+                d.force = nil
+                MP.UpdatePlate(d, tname)
+            end
         end
         Stack(elapsed)
     end)

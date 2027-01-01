@@ -266,7 +266,7 @@ local function CreateUI(plate)
     c.time = c.top:CreateFontString(nil, "OVERLAY"); c.time:SetFont(STANDARD_TEXT_FONT, 9)
 
     plate:HookScript("OnShow", function()
-        d.cur = 0; d.ay = nil; d.posDirty = true
+        d.cur = 0; d.ay = nil; d.posDirty = true; d.force = true
         d.learned = nil; d.clampOn = false; d.kl = nil
         plate:SetClampedToScreen(false); plate:SetClampRectInsets(0, 0, 0, 0)
         if MP.ApplyHitbox then MP.ApplyHitbox(d) end
