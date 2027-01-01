@@ -189,6 +189,17 @@ function MP.SetLevel(d, base)
     end
 end
 
+-- Auras do alvo ficam numa strata mais alta: sempre acima das outras nameplates
+function MP.SetAuraStrata(d, strata)
+    local a = d.aura
+    if not a or d.auraStrata == strata then return end
+    d.auraStrata = strata
+    a:SetFrameStrata(strata)
+    for _, ic in ipairs(a.icons) do
+        ic:SetFrameStrata(strata); ic.border:SetFrameStrata(strata); ic.top:SetFrameStrata(strata)
+    end
+end
+
 local function CreateUI(plate)
     plateCount = plateCount + 1
     local hb, cb = plate:GetChildren()

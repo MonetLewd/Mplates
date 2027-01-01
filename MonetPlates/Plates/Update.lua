@@ -261,6 +261,8 @@ local function UpdatePlate(d, tname)
 
     MP.SetLevel(d, (isTarget and 1600 or (d.only and 10 or 800)) + (d.id % 60) * 12)
 
+    if d.aura then MP.SetAuraStrata(d, isTarget and "HIGH" or "BACKGROUND") end
+
     local sc = g.scale * u.scale * (isTarget and g.targetScale or 1)
     if sc ~= d.sc then d.sc = sc; f:SetScale(sc); d.posDirty = true end
     local alpha = isTarget and g.targetAlpha or (tname and g.otherAlpha or 1)
