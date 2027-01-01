@@ -170,7 +170,7 @@ local function BuildWindow()
     local a = THEME.accent
     local hex = string.format("%02x%02x%02x", floor(a[1] * 255), floor(a[2] * 255), floor(a[3] * 255))
     local title = FS(side, 20); title:SetPoint("TOPLEFT", 18, -18); title:SetText("Monet|cff" .. hex .. "Plates|r")
-    local ver = FS(side, 10, THEME.muted); ver:SetPoint("TOPLEFT", 18, -44); ver:SetText("v1.6.3  -  /mplates")
+    local ver = FS(side, 10, THEME.muted); ver:SetPoint("TOPLEFT", 18, -44); ver:SetText("v1.6.4  -  /mplates")
     for i, cat in ipairs(cats) do
         local b = CreateFrame("Button", nil, side)
         b:SetWidth(170); b:SetHeight(34); b:SetPoint("TOPLEFT", 10, -76 - (i - 1) * 38)
