@@ -189,7 +189,7 @@ function MP.SetLevel(d, base)
     end
 end
 
--- Auras do alvo ficam numa strata mais alta: sempre acima das outras nameplates
+-- Strata: auras fora do alvo (BACKGROUND) < plates (LOW) < auras do alvo (MEDIUM) < config (HIGH)
 function MP.SetAuraStrata(d, strata)
     local a = d.aura
     if not a or d.auraStrata == strata then return end
@@ -216,7 +216,7 @@ local function CreateUI(plate)
 
     -- parent = UIParent: independe do alpha/escala (distância) da plate nativa
     local f = CreateFrame("Frame", nil, UIParent)
-    f:SetFrameStrata("BACKGROUND")
+    f:SetFrameStrata("LOW")
     f:Hide()
     local lvl = f:GetFrameLevel()
     d.f = f
